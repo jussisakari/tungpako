@@ -13,7 +13,7 @@ branch, which GitHub Pages serves, and makes a GitHub release v1, v2...).
 - Our own characters only: the Tung-Tung is our own wooden log creature; skins are made up.
 - All tunable numbers live in `js/config.js`.
 - New files must also go into the `FILES` list in `sw.js` (offline app).
-  The release workflow sets a new `CACHE` name automatically.
+  `release.sh` sets a new `CACHE` name automatically.
 - Everything is procedural (no model/texture/sound files).
 - Tablet performance matters: use instancing for many objects, shared materials,
   and keep draw calls low (`#fps` shows the count). Auto-quality is in `js/main.js`.

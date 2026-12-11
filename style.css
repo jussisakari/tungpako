@@ -1,0 +1,108 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #1b1d2b;
+  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', 'Comic Sans MS', system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none; color: #fff;
+}
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#touch { position: fixed; inset: 0; }
+.hidden { display: none !important; }
+
+/* ---------- screens ---------- */
+.screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2.5vh; text-align: center; pointer-events: none;
+}
+.screen button { pointer-events: auto; }
+#loading { background: radial-gradient(circle at 50% 40%, #3a3f63, #14151f); }
+.logo {
+  font-size: min(15vw, 17vh); font-weight: 900; letter-spacing: 0.04em; color: #ffd166;
+  text-shadow: 0 0.06em 0 #b5651d, 0 0.12em 0.2em rgba(0,0,0,0.5); transform: rotate(-3deg);
+  -webkit-text-stroke: 0.02em #5a2d0c;
+}
+.sub { font-size: min(3.2vw, 4.5vh); max-width: 70vw; text-shadow: 0 2px 6px rgba(0,0,0,0.7); font-weight: bold; }
+#loadText { font-size: 3.5vh; opacity: 0.8; }
+.mbtn {
+  font: inherit; font-size: min(4.5vw, 6vh); font-weight: 900; color: #2b2d42; padding: 1.6vh 6vh; border: none;
+  border-radius: 999px; background: linear-gradient(#ffe08a, #ffb703); box-shadow: 0 0.8vh 0 #b5651d, 0 1.5vh 3vh rgba(0,0,0,0.4);
+  cursor: pointer;
+}
+.mbtn:active { transform: translateY(0.6vh); box-shadow: 0 0.2vh 0 #b5651d; }
+.mbtn.alt { background: linear-gradient(#a0e7ff, #4cc9f0); box-shadow: 0 0.8vh 0 #1d6f8c, 0 1.5vh 3vh rgba(0,0,0,0.4); }
+.row { display: flex; gap: 4vh; }
+
+#lobby { justify-content: space-between; padding: 5vh 0 6vh; }
+.lobbyTop { font-size: 6vh; font-weight: 900; color: #ffd166; text-shadow: 0 3px 0 #5a2d0c; }
+#skinName { position: absolute; bottom: 20vh; font-size: 5.5vh; font-weight: 900; text-shadow: 0 3px 8px rgba(0,0,0,0.8); }
+.arrow {
+  position: absolute; top: 45vh; width: 12vh; height: 12vh; border-radius: 50%; border: none; font-size: 6vh;
+  background: rgba(255,255,255,0.85); color: #2b2d42; box-shadow: 0 1vh 2vh rgba(0,0,0,0.35);
+}
+.arrow.left { left: 18vw; } .arrow.right { right: 18vw; }
+
+#end { background: radial-gradient(circle, rgba(0,0,0,0.15), rgba(0,0,0,0.55)); }
+#endBig { font-size: 14vh; font-weight: 900; color: #ffd166; text-shadow: 0 0.6vh 0 #b5651d, 0 1vh 3vh rgba(0,0,0,0.6); }
+#endSmall { font-size: 4.5vh; font-weight: bold; text-shadow: 0 2px 6px rgba(0,0,0,0.8); margin-bottom: 3vh; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#counts { position: absolute; top: 2vh; left: 2vh; display: flex; gap: 1.2vh; }
+.pill {
+  background: rgba(20,22,40,0.6); border-radius: 999px; padding: 0.8vh 2vh; font-size: 3.6vh; font-weight: 900;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.pill.tungs { color: #ffc89a; }
+#stormInfo { position: absolute; top: 9vh; left: 2vh; font-size: 2.8vh; color: #e0b0ff; }
+#stormInfo:empty { display: none; }
+#minimap {
+  position: absolute; top: 2vh; right: 2vh; width: 24vh; height: 24vh; border-radius: 50%;
+  border: 0.5vh solid rgba(255,255,255,0.85); box-shadow: 0 1vh 3vh rgba(0,0,0,0.4);
+}
+#feed { position: absolute; top: 28vh; right: 2vh; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6vh; }
+#feed div {
+  background: rgba(20,22,40,0.65); padding: 0.6vh 1.6vh; border-radius: 1vh; font-size: 2.4vh; font-weight: bold;
+  animation: feedIn 0.3s ease-out;
+}
+@keyframes feedIn { from { transform: translateX(30px); opacity: 0; } }
+#banner { position: absolute; top: 20vh; left: 0; right: 0; text-align: center; transition: opacity 0.4s; opacity: 0; }
+#banner.show { opacity: 1; }
+#bannerBig { font-size: 8vh; font-weight: 900; color: #ffd166; text-shadow: 0 0.5vh 0 #5a2d0c, 0 1vh 2vh rgba(0,0,0,0.6); }
+#bannerSmall { font-size: 3.6vh; font-weight: bold; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
+#stamina {
+  position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%); width: 30vh; height: 1.8vh;
+  background: rgba(0,0,0,0.45); border-radius: 1vh; overflow: hidden; border: 0.3vh solid rgba(255,255,255,0.6);
+}
+#staminaFill { height: 100%; width: 100%; background: linear-gradient(90deg, #8ac926, #ffd166); }
+#stick {
+  position: absolute; display: none; width: 18vh; height: 18vh; margin: -9vh 0 0 -9vh; border-radius: 50%;
+  background: rgba(255,255,255,0.15); border: 0.4vh solid rgba(255,255,255,0.5);
+}
+#knob {
+  position: absolute; left: 50%; top: 50%; width: 8vh; height: 8vh; border-radius: 50%;
+  background: rgba(255,255,255,0.8); transform: translate(-50%,-50%);
+}
+.gbtn {
+  position: absolute; pointer-events: auto; border: none; border-radius: 50%; font: inherit; font-weight: 900;
+  color: #2b2d42; width: 15vh; height: 15vh; font-size: 2.6vh; background: rgba(255,255,255,0.85);
+  box-shadow: 0 0.8vh 2vh rgba(0,0,0,0.35);
+}
+.gbtn.down { transform: scale(0.92); background: #ffd166; }
+#btnSprint { right: 4vh; bottom: 5vh; background: rgba(255,209,102,0.9); }
+#btnJump { right: 22vh; bottom: 4vh; width: 12vh; height: 12vh; }
+#btnDrop {
+  right: 50%; bottom: 14vh; transform: translateX(50%); width: auto; height: auto; padding: 2.5vh 7vh; border-radius: 999px;
+  font-size: 6vh; background: linear-gradient(#ffe08a, #ffb703); box-shadow: 0 0.8vh 0 #b5651d; animation: pulse 0.8s infinite alternate;
+}
+@keyframes pulse { to { transform: translateX(50%) scale(1.08); } }
+#stormTint {
+  position: absolute; inset: 0; background: radial-gradient(circle, rgba(140,60,220,0) 40%, rgba(140,60,220,0.45));
+  opacity: 0; transition: opacity 0.5s;
+}
+#stormTint.on { opacity: 1; }
+#fps { position: fixed; bottom: 1vh; left: 1vh; font: 12px monospace; background: rgba(0,0,0,0.5); padding: 2px 6px; }
+
+#rotate {
+  display: none; position: fixed; inset: 0; background: #2b2d42; color: #ffd166; font-size: 7vw; font-weight: 900;
+  align-items: center; justify-content: center; text-align: center; z-index: 99; padding: 10vw;
+}
+@media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
